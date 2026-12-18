@@ -209,7 +209,7 @@ function swapPlayer(){
   var idx=sel.value;
   var newName=inp.value.trim();
   if(idx===''){alert('Pick a player from the dropdown first.');return;}
-  if(!newName){alert('Enter the new player's name.');return;}
+  if(!newName){alert('Enter the new player name.');return;}
   var oldName=state.players[idx].name;
   if(!confirm('Replace '+oldName+' with '+newName+'?'))return;
   state.players[idx].name=newName;
