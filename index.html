@@ -53,7 +53,11 @@ tr:nth-child(even) td.col-name{background:#192334;}
 .hist-row{padding:6px 0;border-bottom:1px solid #1e293b;font-size:15px;font-weight:bold;color:#f8fafc;}
 .util-row{display:flex;gap:8px;margin-top:14px;}
 .util-btn{flex:1;padding:11px 8px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#e2e8f0;font-size:12px;font-weight:bold;cursor:pointer;}
-textarea{width:100%;height:76px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px;margin-top:10px;font-size:12px;}
+.swap-box{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px;margin-top:12px;}
+.swap-hdr{font-size:12px;font-weight:bold;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;}
+.swap-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.swap-sel,.swap-inp{flex:1 1 160px;padding:10px;border:1px solid #475569;border-radius:8px;background:#0f172a;color:#f8fafc;font-size:14px;}
+.swap-btn{flex:1 1 110px;padding:10px 14px;border:none;border-radius:8px;background:#0284c7;color:#fff;font-size:14px;font-weight:bold;cursor:pointer;}
 </style></head><body>
 <div class='hdr'><h1>AGAPE RALLY TO THE RAFFLE - 12/19</h1><div class='dt'>2026-12-17 &bull; 28 Players</div></div>
 <div id='stBar' class='st-bar st-yel'><span><span class='dot'></span><span id='stTxt'>LOADING...</span></span><span id='stTix'></span></div>
@@ -79,8 +83,14 @@ textarea{width:100%;height:76px;background:#0f172a;color:#f8fafc;border:1px soli
 <button class='util-btn' onclick='copyResults()'>Copy Results (TSV)</button>
 <button class='util-btn' onclick='resetEvent()'>Reset Event</button>
 </div>
-<textarea id='rosterInput' placeholder='Denise Stoltz, 3'></textarea>
-<button class='util-btn' style='width:100%;margin-top:6px;' onclick='applyManualRoster()'>Load Pasted Roster</button>
+<div class='swap-box'>
+<div class='swap-hdr'>Swap No-Show / Sub Player</div>
+<div class='swap-grid'>
+<select id='swapOutSel' class='swap-sel'></select>
+<input id='swapInName' class='swap-inp' type='text' placeholder='New player name'>
+<button class='swap-btn' onclick='swapPlayer()'>Swap Player</button>
+</div>
+</div>
 </div>
 <div id='secRaffle' style='display:none;'>
 <div class='raffle-panel'>
@@ -163,8 +173,10 @@ function renderTable(){
   var tbody=document.getElementById('tblBody');
   var sorted=state.players.map(function(p,idx){return{p:p,idx:idx};}).sort(function(a,b){return a.p.name.localeCompare(b.p.name);});
   var rowsHtml='';
+  var selHtml=LT+'option value=""'+GT+'Select player to replace...'+LT+'/option'+GT;
   sorted.forEach(function(item){
     var p=item.p;var idx=item.idx;var tix=getTickets(p);
+    selHtml+=LT+'option value="'+idx+'"'+GT+p.name+' (Ct '+p.court+')'+LT+'/option'+GT;
     rowsHtml+=LT+'tr class="'+(p.leftEarly?'out':'')+'"'+GT;
     rowsHtml+=LT+'td class="col-name"'+GT+LT+'div class="p-name"'+GT+p.name+LT+'/div'+GT+LT+'div class="p-ct"'+GT+'Start Ct '+p.court+LT+'/div'+GT+LT+'/td'+GT;
     for(var r=1;r<=state.numRounds;r++){
@@ -176,6 +188,8 @@ function renderTable(){
     rowsHtml+=LT+'/tr'+GT;
   });
   tbody.innerHTML=rowsHtml;
+  var sel=document.getElementById('swapOutSel');
+  if(sel)sel.innerHTML=selHtml;
   updateTopStats();
 }
 function toggleWin(idx,rnd){
@@ -188,6 +202,22 @@ function toggleWin(idx,rnd){
 function toggleOut(idx){
   state.players[idx].leftEarly=!state.players[idx].leftEarly;
   save();renderTable();
+}
+function swapPlayer(){
+  var sel=document.getElementById('swapOutSel');
+  var inp=document.getElementById('swapInName');
+  var idx=sel.value;
+  var newName=inp.value.trim();
+  if(idx===''){alert('Pick a player from the dropdown first.');return;}
+  if(!newName){alert('Enter the new player's name.');return;}
+  var oldName=state.players[idx].name;
+  if(!confirm('Replace '+oldName+' with '+newName+'?'))return;
+  state.players[idx].name=newName;
+  state.players[idx].leftEarly=false;
+  var dPos=state.drawn.indexOf(oldName);
+  if(dPos!==-1)state.drawn[dPos]=newName;
+  inp.value='';
+  save();renderAll();
 }
 function renderRaffle(){
   var eligPlayers=0;var eligTix=0;
@@ -236,19 +266,6 @@ function copyResults(){
   sorted.forEach(function(p){out+=p.name+'\t'+p.court+'\t'+p.wins.length+'\t'+getTickets(p)+'\t'+(p.leftEarly?'OUT':'IN')+'\n';});
   navigator.clipboard.writeText(out);
   alert('Results copied to clipboard!');
-}
-function applyManualRoster(){
-  var raw=document.getElementById('rosterInput').value.trim();
-  if(!raw)return;
-  var lines=raw.split('\n');
-  var parsed=[];
-  lines.forEach(function(line){
-    var parts=line.split(',');
-    var name=parts[0].trim();
-    var ct=parts[1]?parts[1].trim():'-';
-    if(name)parsed.push({name:name,court:ct,wins:[],leftEarly:false});
-  });
-  if(parsed.length>0){state.players=parsed;state.drawn=[];save();renderAll();alert('Loaded '+parsed.length+' players.');}
 }
 init();
 </script></body></html>
