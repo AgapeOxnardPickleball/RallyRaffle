@@ -7,18 +7,18 @@
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; background: #f4f6f8; color: #1a202c; }
-  .top-bar { background: #1e293b; color: #ffffff; padding: 12px 14px; }
-  .top-bar h1 { margin: 0; font-size: 18px; font-weight: 700; }
-  .top-bar .sub { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
-  .table-wrap { width: 100%; overflow-x: auto; background: #ffffff; border-bottom: 1px solid #cbd5e1; }
+  .top-bar { background: #1e293b; color: #ffffff; padding: 10px 14px; }
+  .top-bar h1 { margin: 0; font-size: 17px; font-weight: 700; }
+  .top-bar .sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+  .table-wrap { width: 100%; max-height: 76vh; overflow: auto; background: #ffffff; border-bottom: 2px solid #94a3b8; position: relative; }
   table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 480px; }
-  thead th { position: sticky; top: 0; z-index: 20; background: #0f172a; color: #ffffff; padding: 8px 4px; font-size: 12px; text-align: center; border-bottom: 2px solid #334155; border-right: 1px solid #334155; transition: background 0.2s, color 0.2s; }
-  thead th.player-col { position: sticky; left: 0; z-index: 30; text-align: left; padding-left: 10px; min-width: 145px; max-width: 165px; }
+  thead th { position: sticky; top: 0; z-index: 20; background: #0f172a; color: #ffffff; padding: 8px 4px; font-size: 12px; text-align: center; border-bottom: 2px solid #334155; border-right: 1px solid #334155; }
+  thead th.player-col { position: sticky; left: 0; top: 0; z-index: 30; text-align: left; padding-left: 10px; min-width: 145px; max-width: 165px; background: #0f172a; }
   thead th.tix-col { min-width: 44px; background: #1e293b; }
   thead th.col-complete { background: #15803d !important; color: #ffffff !important; }
   thead th.col-over { background: #b91c1c !important; color: #ffffff !important; }
-  .rnd-count { display: block; font-size: 10px; font-weight: 600; margin-top: 2px; opacity: 0.9; }
-  tbody td { padding: 7px 4px; text-align: center; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; background: #ffffff; transition: background 0.2s; }
+  .rnd-count { display: block; font-size: 10px; font-weight: 600; margin-top: 2px; opacity: 0.95; }
+  tbody td { padding: 7px 4px; text-align: center; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; background: #ffffff; }
   tbody td.player-cell { position: sticky; left: 0; z-index: 10; text-align: left; padding-left: 10px; background: #ffffff; border-right: 2px solid #cbd5e1; }
   tbody tr:nth-child(even) td { background: #f8fafc; }
   tbody tr:nth-child(even) td.player-cell { background: #f8fafc; }
@@ -85,8 +85,10 @@
   const KEY = 'agape_rally_' + currentEventDate + '_' + INIT_PLAYERS.length + '_' + INIT_COURTS.join('');
   let state = null;
   function buildInitialState() {
-    let list = INIT_PLAYERS.map((name, idx) => ({ id: idx, name: name, court: INIT_COURTS[idx], wins: [0,0,0,0,0,0,0,0] }));
-    list.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+    let list = INIT_PLAYERS.map(function(name, idx) {
+      return { id: idx, name: name, court: INIT_COURTS[idx], wins: [0,0,0,0,0,0,0,0] };
+    });
+    list.sort(function(a, b) { return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
     return { rounds: 8, players: list, winners: [] };
   }
   function loadState() {
@@ -94,7 +96,7 @@
       const raw = localStorage.getItem(KEY);
       if (raw) {
         state = JSON.parse(raw);
-        state.players.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+        state.players.sort(function(a, b) { return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
         return;
       }
     } catch (e) {}
@@ -107,11 +109,14 @@
     const total = state.players.length;
     const target = Math.floor(total / 2);
     let count = 0;
-    state.players.forEach(p => { if (p.wins[rIdx]) count++; });
+    state.players.forEach(function(p) { if (p.wins[rIdx]) count++; });
     let cls = '';
     if (count === target && target > 0) cls = 'col-complete';
     else if (count > target) cls = 'col-over';
     return { count: count, total: total, cls: cls };
+  }
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '
   }
   function render() {
     document.getElementById('eventTitle').textContent = EVENT_TITLE;
@@ -127,9 +132,9 @@
     thead.innerHTML = hHtml;
     const tbody = document.getElementById('tableBody');
     let bHtml = '';
-    state.players.forEach((p, pIdx) => {
+    state.players.forEach(function(p, pIdx) {
       let tix = 1;
-      p.wins.forEach(w => { if (w) tix++; });
+      p.wins.forEach(function(w) { if (w) tix++; });
       bHtml += '<td class="player-cell"><div class="p-name">' + escapeHtml(p.name) + '<div class="p-court">Start Ct ' + escapeHtml(p.court) + '';
       for (let r = 0; r < state.rounds; r++) {
         const st = getRoundStatus(r);
@@ -141,10 +146,12 @@
     tbody.innerHTML = bHtml;
     const sel = document.getElementById('swapSelect');
     const prevVal = sel.value;
-    sel.innerHTML = state.players.map((p, idx) => '<option value="' + idx + '">' + escapeHtml(p.name) + ' (Ct ' + escapeHtml(p.court) + ')').join('');
+    sel.innerHTML = state.players.map(function(p, idx) {
+      return '<option value="' + idx + '">' + escapeHtml(p.name) + ' (Ct ' + escapeHtml(p.court) + ')';
+    }).join('');
     if (prevVal !== '' && Number(prevVal) < state.players.length) sel.value = prevVal;
     const hist = document.getElementById('historyList');
-    hist.innerHTML = state.winners.map(w => '' + escapeHtml(w) + '').join('');
+    hist.innerHTML = state.winners.map(function(w) { return '' + escapeHtml(w) + ''; }).join('');
   }
   function toggleWin(pIdx, rIdx) {
     state.players[pIdx].wins[rIdx] = state.players[pIdx].wins[rIdx] ? 0 : 1;
@@ -153,7 +160,7 @@
   }
   function addRound() {
     state.rounds++;
-    state.players.forEach(p => { while (p.wins.length < state.rounds) p.wins.push(0); });
+    state.players.forEach(function(p) { while (p.wins.length < state.rounds) p.wins.push(0); });
     saveState();
     render();
   }
@@ -162,7 +169,7 @@
     const newName = document.getElementById('swapInput').value.trim();
     if (!newName) return;
     state.players[idx].name = newName;
-    state.players.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+    state.players.sort(function(a, b) { return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
     document.getElementById('swapInput').value = '';
     saveState();
     render();
@@ -170,11 +177,11 @@
   function drawWinner() {
     const btn = document.getElementById('drawBtn');
     btn.disabled = true;
-    setTimeout(() => { btn.disabled = false; }, 1500);
+    setTimeout(function() { btn.disabled = false; }, 1500);
     const pool = [];
-    state.players.forEach(p => {
+    state.players.forEach(function(p) {
       let tix = 1;
-      p.wins.forEach(w => { if (w) tix++; });
+      p.wins.forEach(function(w) { if (w) tix++; });
       for (let i = 0; i < tix; i++) pool.push(p.name);
     });
     if (pool.length === 0) return;
@@ -182,7 +189,8 @@
     const banner = document.getElementById('winnerBanner');
     banner.textContent = 'Winner: ' + pick;
     banner.style.display = 'block';
-    state.winners.unshift(pick + ' (' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) + ')');
+    const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    state.winners.unshift(pick + ' (' + nowStr + ')');
     saveState();
     render();
   }
@@ -193,9 +201,6 @@
     state = buildInitialState();
     saveState();
     render();
-  }
-  function escapeHtml(str) {
-    return String(str).replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'
   }
   loadState();
   render();
