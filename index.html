@@ -26,7 +26,7 @@
   tbody td.col-over { background: #fee2e2 !important; }
   .p-name { font-weight: 700; font-size: 14px; color: #0f172a; line-height: 1.2; }
   .p-court { font-size: 11px; color: #64748b; margin-top: 2px; }
-  .win-btn { width: 34px; height: 34px; border-radius: 7px; border: 2px solid #cbd5e1; background: #ffffff; font-size: 15px; font-weight: 700; color: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .win-btn { width: 34px; height: 34px; border-radius: 7px; border: 2px solid #cbd5e1; background: #ffffff; font-size: 14px; font-weight: 800; color: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
   .win-btn.won { background: #16a34a; border-color: #15803d; color: #ffffff; }
   .tix-cell { font-weight: 800; font-size: 15px; color: #0f172a; }
   .panel { margin: 14px 12px; padding: 14px; background: #ffffff; border-radius: 10px; border: 1px solid #cbd5e1; }
@@ -39,7 +39,7 @@
   .btn-red { background: #dc2626; color: #ffffff; }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .swap-grid { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  select, input[type='text'] { padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; flex: 1; min-width: 140px; }
+  select, input { padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; flex: 1; min-width: 140px; }
   .winner-banner { margin-top: 12px; padding: 14px; background: #fef3c7; border: 2px solid #f59e0b; border-radius: 8px; text-align: center; font-size: 18px; font-weight: 800; color: #78350f; display: none; }
   .history-list { margin: 10px 0 0 0; padding-left: 18px; font-size: 13px; color: #334155; }
   .history-list li { margin-bottom: 4px; }
@@ -47,7 +47,7 @@
 </head>
 <body>
   <div class="top-bar">
-    <h1 id="eventTitle"></h1>
+    <h1 id="eventTitle">AGAPE RALLY TO THE RAFFLE - 12/19</h1>
     <div class="sub" id="subInfo"></div>
   </div>
   <div class="table-wrap">
@@ -78,25 +78,25 @@
     <button class="btn btn-red" onclick="resetAll()">Reset All Scores & Raffle</button>
   </div>
 <script>
-  const EVENT_TITLE = 'AGAPE RALLY TO THE RAFFLE - 12/19';
-  const INIT_PLAYERS = ['PLAYERS', 'Doug Anders', 'Eric Milmont', 'Denise Stoltz', 'Sonja Frias', 'Johnathan Martinez', 'Bruce Whitton', 'Erin Soebbing', 'Sheri Bauer', 'Tammy Stender', 'Scott Corwin', 'Maggie DeLaSelva', 'Jeff Perry', 'Julie Cuccia', 'John Narasaki', 'Tuk O\'Brien', 'Rob Cuccia', 'Scott Devine', 'Jan Marholin', 'Monica Bouweraerts', 'Melissa Mascorro', 'Roxana Llano', 'Mike Thomas', 'Mary Edwards', 'Gina Esherick', 'Donna Leighty', 'Cecilia DeBone', 'Chris Gonzalez', 'Sherline Martinez', 'Maria Saucedo', 'Mara Jimenez', 'Laura Crosby', 'Kathryn Yulish'];
-  const INIT_COURTS = ['COURT', '3', '3', '3', '3', '5', '5', '5', '5', '7', '7', '7', '7', '9', '9', '9', '9', '11', '11', '11', '11', '12', '12', '12', '12', '10', '10', '10', '10', '8', '8', '8', '8'];
-  const currentEventDate = '2026-12-20';
-  const KEY = 'agape_rally_' + currentEventDate + '_' + INIT_PLAYERS.length + '_' + INIT_COURTS.join('');
-  let state = null;
+  var EVENT_TITLE = 'AGAPE RALLY TO THE RAFFLE - 12/19';
+  var INIT_PLAYERS = ['PLAYERS', 'Doug Anders', 'Eric Milmont', 'Denise Stoltz', 'Sonja Frias', 'Johnathan Martinez', 'Bruce Whitton', 'Erin Soebbing', 'Sheri Bauer', 'Tammy Stender', 'Scott Corwin', 'Maggie DeLaSelva', 'Jeff Perry', 'Julie Cuccia', 'John Narasaki', 'Tuk O'Brien', 'Rob Cuccia', 'Scott Devine', 'Jan Marholin', 'Monica Bouweraerts', 'Melissa Mascorro', 'Roxana Llano', 'Mike Thomas', 'Mary Edwards', 'Gina Esherick', 'Donna Leighty', 'Cecilia DeBone', 'Chris Gonzalez', 'Sherline Martinez', 'Maria Saucedo', 'Mara Jimenez', 'Laura Crosby', 'Kathryn Yulish'];
+  var INIT_COURTS = ['COURT', '3', '3', '3', '3', '5', '5', '5', '5', '7', '7', '7', '7', '9', '9', '9', '9', '11', '11', '11', '11', '12', '12', '12', '12', '10', '10', '10', '10', '8', '8', '8', '8'];
+  var currentEventDate = '2026-12-20';
+  var KEY = 'agape_rally_' + currentEventDate + '_' + INIT_PLAYERS.length + '_' + INIT_COURTS.join('');
+  var state = null;
   function buildInitialState() {
-    let list = INIT_PLAYERS.map(function(name, idx) {
+    var list = INIT_PLAYERS.map(function(name, idx) {
       return { id: idx, name: name, court: INIT_COURTS[idx], wins: [0,0,0,0,0,0,0,0] };
     });
-    list.sort(function(a, b) { return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
+    list.sort(function(a, b) { return a.name.localeCompare(b.name); });
     return { rounds: 8, players: list, winners: [] };
   }
   function loadState() {
     try {
-      const raw = localStorage.getItem(KEY);
+      var raw = localStorage.getItem(KEY);
       if (raw) {
         state = JSON.parse(raw);
-        state.players.sort(function(a, b) { return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
+        state.players.sort(function(a, b) { return a.name.localeCompare(b.name); });
         return;
       }
     } catch (e) {}
@@ -106,11 +106,11 @@
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
   function getRoundStatus(rIdx) {
-    const total = state.players.length;
-    const target = Math.floor(total / 2);
-    let count = 0;
+    var total = state.players.length;
+    var target = Math.floor(total / 2);
+    var count = 0;
     state.players.forEach(function(p) { if (p.wins[rIdx]) count++; });
-    let cls = '';
+    var cls = '';
     if (count === target && target > 0) cls = 'col-complete';
     else if (count > target) cls = 'col-over';
     return { count: count, total: total, cls: cls };
@@ -120,37 +120,37 @@
   }
   function render() {
     document.getElementById('eventTitle').textContent = EVENT_TITLE;
-    const half = Math.floor(state.players.length / 2);
+    var half = Math.floor(state.players.length / 2);
     document.getElementById('subInfo').textContent = state.players.length + ' Players (Alphabetical) | ' + half + ' Wins = Complete Round (Green)';
-    const thead = document.getElementById('tableHead');
-    let hHtml = '<tr><th class="player-col">Player</th>';
-    for (let r = 0; r < state.rounds; r++) {
-      const st = getRoundStatus(r);
+    var thead = document.getElementById('tableHead');
+    var hHtml = '<tr><th class="player-col">Player</th>';
+    for (var r = 0; r < state.rounds; r++) {
+      var st = getRoundStatus(r);
       hHtml += '<th class="' + st.cls + '">R' + (r + 1) + '<span class="rnd-count">' + st.count + '/' + st.total + '</span></th>';
     }
     hHtml += '<th class="tix-col">Tix</th></tr>';
     thead.innerHTML = hHtml;
-    const tbody = document.getElementById('tableBody');
-    let bHtml = '';
+    var tbody = document.getElementById('tableBody');
+    var bHtml = '';
     state.players.forEach(function(p, pIdx) {
-      let tix = 1;
+      var tix = 1;
       p.wins.forEach(function(w) { if (w) tix++; });
       bHtml += '<tr><td class="player-cell"><div class="p-name">' + escapeHtml(p.name) + '</div><div class="p-court">Start Ct ' + escapeHtml(p.court) + '</div></td>';
-      for (let r = 0; r < state.rounds; r++) {
-        const st = getRoundStatus(r);
-        const won = p.wins[r] ? 'won' : '';
-        bHtml += '<td class="' + st.cls + '"><button class="win-btn ' + won + '" onclick="toggleWin(' + pIdx + ',' + r + ')">?</button></td>';
+      for (var r = 0; r < state.rounds; r++) {
+        var st = getRoundStatus(r);
+        var won = p.wins[r] ? 'won' : '';
+        bHtml += '<td class="' + st.cls + '"><button class="win-btn ' + won + '" onclick="toggleWin(' + pIdx + ',' + r + ')">W</button></td>';
       }
       bHtml += '<td class="tix-cell">' + tix + '</td></tr>';
     });
     tbody.innerHTML = bHtml;
-    const sel = document.getElementById('swapSelect');
-    const prevVal = sel.value;
+    var sel = document.getElementById('swapSelect');
+    var prevVal = sel.value;
     sel.innerHTML = state.players.map(function(p, idx) {
       return '<option value="' + idx + '">' + escapeHtml(p.name) + ' (Ct ' + escapeHtml(p.court) + ')' + '</option>';
     }).join('');
     if (prevVal !== '' && Number(prevVal) < state.players.length) sel.value = prevVal;
-    const hist = document.getElementById('historyList');
+    var hist = document.getElementById('historyList');
     hist.innerHTML = state.winners.map(function(w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('');
   }
   function toggleWin(pIdx, rIdx) {
@@ -165,31 +165,31 @@
     render();
   }
   function swapPlayer() {
-    const idx = Number(document.getElementById('swapSelect').value);
-    const newName = document.getElementById('swapInput').value.trim();
+    var idx = Number(document.getElementById('swapSelect').value);
+    var newName = document.getElementById('swapInput').value.trim();
     if (!newName) return;
     state.players[idx].name = newName;
-    state.players.sort(function(a, b) { return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
+    state.players.sort(function(a, b) { return a.name.localeCompare(b.name); });
     document.getElementById('swapInput').value = '';
     saveState();
     render();
   }
   function drawWinner() {
-    const btn = document.getElementById('drawBtn');
+    var btn = document.getElementById('drawBtn');
     btn.disabled = true;
     setTimeout(function() { btn.disabled = false; }, 1500);
-    const pool = [];
+    var pool = [];
     state.players.forEach(function(p) {
-      let tix = 1;
+      var tix = 1;
       p.wins.forEach(function(w) { if (w) tix++; });
-      for (let i = 0; i < tix; i++) pool.push(p.name);
+      for (var i = 0; i < tix; i++) pool.push(p.name);
     });
     if (pool.length === 0) return;
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    const banner = document.getElementById('winnerBanner');
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    var banner = document.getElementById('winnerBanner');
     banner.textContent = 'Winner: ' + pick;
     banner.style.display = 'block';
-    const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    var nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     state.winners.unshift(pick + ' (' + nowStr + ')');
     saveState();
     render();
