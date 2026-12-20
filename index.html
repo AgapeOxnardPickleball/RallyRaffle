@@ -123,35 +123,35 @@
     const half = Math.floor(state.players.length / 2);
     document.getElementById('subInfo').textContent = state.players.length + ' Players (Alphabetical) | ' + half + ' Wins = Complete Round (Green)';
     const thead = document.getElementById('tableHead');
-    let hHtml = '<th class="player-col">Player';
+    let hHtml = '<tr><th class="player-col">Player</th>';
     for (let r = 0; r < state.rounds; r++) {
       const st = getRoundStatus(r);
-      hHtml += '<th class="' + st.cls + '">R' + (r + 1) + '<span class="rnd-count">' + st.count + '/' + st.total + '';
+      hHtml += '<th class="' + st.cls + '">R' + (r + 1) + '<span class="rnd-count">' + st.count + '/' + st.total + '</span></th>';
     }
-    hHtml += '<th class="tix-col">Tix';
+    hHtml += '<th class="tix-col">Tix</th></tr>';
     thead.innerHTML = hHtml;
     const tbody = document.getElementById('tableBody');
     let bHtml = '';
     state.players.forEach(function(p, pIdx) {
       let tix = 1;
       p.wins.forEach(function(w) { if (w) tix++; });
-      bHtml += '<td class="player-cell"><div class="p-name">' + escapeHtml(p.name) + '<div class="p-court">Start Ct ' + escapeHtml(p.court) + '';
+      bHtml += '<tr><td class="player-cell"><div class="p-name">' + escapeHtml(p.name) + '</div><div class="p-court">Start Ct ' + escapeHtml(p.court) + '</div></td>';
       for (let r = 0; r < state.rounds; r++) {
         const st = getRoundStatus(r);
         const won = p.wins[r] ? 'won' : '';
-        bHtml += '<td class="' + st.cls + '"><button class="win-btn ' + won + '" onclick="toggleWin(' + pIdx + ',' + r + ')">?';
+        bHtml += '<td class="' + st.cls + '"><button class="win-btn ' + won + '" onclick="toggleWin(' + pIdx + ',' + r + ')">?</button></td>';
       }
-      bHtml += '<td class="tix-cell">' + tix + '';
+      bHtml += '<td class="tix-cell">' + tix + '</td></tr>';
     });
     tbody.innerHTML = bHtml;
     const sel = document.getElementById('swapSelect');
     const prevVal = sel.value;
     sel.innerHTML = state.players.map(function(p, idx) {
-      return '<option value="' + idx + '">' + escapeHtml(p.name) + ' (Ct ' + escapeHtml(p.court) + ')';
+      return '<option value="' + idx + '">' + escapeHtml(p.name) + ' (Ct ' + escapeHtml(p.court) + ')' + '</option>';
     }).join('');
     if (prevVal !== '' && Number(prevVal) < state.players.length) sel.value = prevVal;
     const hist = document.getElementById('historyList');
-    hist.innerHTML = state.winners.map(function(w) { return '' + escapeHtml(w) + ''; }).join('');
+    hist.innerHTML = state.winners.map(function(w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('');
   }
   function toggleWin(pIdx, rIdx) {
     state.players[pIdx].wins[rIdx] = state.players[pIdx].wins[rIdx] ? 0 : 1;
@@ -204,6 +204,6 @@
   }
   loadState();
   render();
-
-
-
+</script>
+</body>
+</html>
