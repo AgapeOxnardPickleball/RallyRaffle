@@ -1,271 +1,204 @@
-<!DOCTYPE html><html lang='en'><head>
-<meta charset='utf-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no'>
-<title>Agape Rally To The Raffle</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AGAPE RALLY TO THE RAFFLE - 12/19</title>
 <style>
-*{box-sizing:border-box;}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#f8fafc;margin:0 auto;max-width:860px;padding:12px 12px 48px;}
-.hdr{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px;text-align:center;margin-bottom:8px;}
-.hdr h1{font-size:18px;margin:0;color:#fff;}
-.hdr .dt{font-size:12px;color:#38bdf8;margin-top:4px;font-weight:bold;}
-.st-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:bold;margin-bottom:10px;border:1px solid;}
-.st-red{background:#450a0a;border-color:#ef4444;color:#fca5a5;}
-.st-yel{background:#422006;border-color:#eab308;color:#fef08a;}
-.st-grn{background:#052e16;border-color:#22c55e;color:#86efac;}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;}
-.st-red .dot{background:#ef4444;}.st-yel .dot{background:#eab308;}.st-grn .dot{background:#22c55e;}
-.mode-tabs{display:flex;gap:8px;margin-bottom:10px;}
-.mode-btn{flex:1;padding:11px 8px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#94a3b8;font-size:14px;font-weight:bold;cursor:pointer;}
-.mode-btn.act{background:#0284c7;border-color:#38bdf8;color:#fff;}
-.ctrl-bar{display:flex;align-items:center;justify-content:space-between;background:#1e293b;border:1px solid #334155;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:#cbd5e1;}
-.rnd-btns{display:flex;gap:8px;}
-.rnd-ctrl-btn{background:#0f172a;border:1px solid #38bdf8;color:#38bdf8;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:bold;cursor:pointer;}
-.rnd-ctrl-btn.del{border-color:#f87171;color:#f87171;}
-.tbl-wrap{overflow-x:auto;background:#1e293b;border:1px solid #334155;border-radius:10px;}
-table{width:100%;border-collapse:collapse;table-layout:fixed;}
-th{background:#0f172a;color:#e2e8f0;font-size:13px;font-weight:bold;padding:10px 4px;text-align:center;border-bottom:2px solid #334155;vertical-align:middle;}
-th.col-name{text-align:left;padding-left:14px;width:165px;position:sticky;left:0;z-index:10;background:#0f172a;border-right:1px solid #334155;}
-th.col-rnd{width:64px;}
-th.col-tix{width:56px;}
-th.col-st{width:64px;}
-.th-cnt{display:block;font-size:11px;font-weight:bold;margin-top:3px;padding:2px 4px;border-radius:4px;background:#1e293b;color:#94a3b8;}
-.th-cnt.ok{background:#052e16;color:#4ade80;border:1px solid #22c55e;}
-.th-cnt.over{background:#450a0a;color:#f87171;border:1px solid #ef4444;}
-td{padding:10px 4px;border-bottom:1px solid #293548;text-align:center;vertical-align:middle;}
-tr:nth-child(even) td{background:#192334;}
-tr:last-child td{border-bottom:none;}
-tr.out td{opacity:0.45;}
-td.col-name{text-align:left;padding-left:14px;position:sticky;left:0;z-index:5;background:#1e293b;border-right:1px solid #334155;}
-tr:nth-child(even) td.col-name{background:#192334;}
-.p-name{font-size:15px;font-weight:bold;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.p-ct{font-size:11px;color:#94a3b8;margin-top:3px;}
-.r-chk{width:42px;height:38px;border:1px solid #475569;border-radius:8px;background:#0f172a;color:#64748b;font-size:14px;font-weight:bold;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
-.r-chk.win{background:#15803d;border-color:#22c55e;color:#fff;}
-.tix-pill{display:inline-block;background:#0f172a;border:1px solid #f59e0b;color:#fbbf24;font-size:14px;font-weight:bold;padding:5px 8px;border-radius:6px;min-width:34px;}
-.out-btn{background:#334155;border:none;color:#cbd5e1;font-size:11px;font-weight:bold;padding:7px 8px;border-radius:6px;cursor:pointer;}
-.out-btn.act{background:#991b1b;color:#fecaca;}
-.raffle-panel{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:16px;text-align:center;}
-.draw-btn{width:100%;padding:16px;border:none;border-radius:10px;background:#f59e0b;color:#0f172a;font-size:18px;font-weight:900;cursor:pointer;}
-.draw-btn:disabled{background:#475569;color:#94a3b8;cursor:not-allowed;}
-.win-box{margin-top:12px;padding:16px;background:#052e16;border:2px solid #22c55e;border-radius:10px;font-size:22px;font-weight:900;color:#fff;min-height:34px;}
-.hist-box{margin-top:14px;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;text-align:left;}
-.hist-hdr{font-size:11px;font-weight:bold;color:#94a3b8;text-transform:uppercase;margin-bottom:6px;}
-.hist-row{padding:6px 0;border-bottom:1px solid #1e293b;font-size:15px;font-weight:bold;color:#f8fafc;}
-.util-row{display:flex;gap:8px;margin-top:14px;}
-.util-btn{flex:1;padding:11px 8px;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#e2e8f0;font-size:12px;font-weight:bold;cursor:pointer;}
-.swap-box{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px;margin-top:12px;}
-.swap-hdr{font-size:12px;font-weight:bold;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;}
-.swap-grid{display:flex;flex-wrap:wrap;gap:8px;}
-.swap-sel,.swap-inp{flex:1 1 160px;padding:10px;border:1px solid #475569;border-radius:8px;background:#0f172a;color:#f8fafc;font-size:14px;}
-.swap-btn{flex:1 1 110px;padding:10px 14px;border:none;border-radius:8px;background:#0284c7;color:#fff;font-size:14px;font-weight:bold;cursor:pointer;}
-</style></head><body>
-<div class='hdr'><h1>AGAPE RALLY TO THE RAFFLE - 12/19</h1><div class='dt'>2026-12-18 &bull; 32 Players</div></div>
-<div id='stBar' class='st-bar st-yel'><span><span class='dot'></span><span id='stTxt'>LOADING...</span></span><span id='stTix'></span></div>
-<div class='mode-tabs'>
-<button id='tabScore' class='mode-btn act' onclick='setTab("score")'>Scoreboard (A-Z)</button>
-<button id='tabRaffle' class='mode-btn' onclick='setTab("raffle")'>Raffle Draw</button>
-</div>
-<div id='secScore'>
-<div class='ctrl-bar'>
-<span id='rndSummaryLbl'>Rounds: 8</span>
-<div class='rnd-btns'>
-<button class='rnd-ctrl-btn del' onclick='removeRound()'>- Round</button>
-<button class='rnd-ctrl-btn' onclick='addRound()'>+ Round</button>
-</div>
-</div>
-<div class='tbl-wrap'>
-<table id='scoreTable'>
-<thead id='tblHead'></thead>
-<tbody id='tblBody'></tbody>
-</table>
-</div>
-<div class='util-row'>
-<button class='util-btn' onclick='copyResults()'>Copy Results (TSV)</button>
-<button class='util-btn' onclick='resetEvent()'>Reset Event</button>
-</div>
-<div class='swap-box'>
-<div class='swap-hdr'>Swap No-Show / Sub Player</div>
-<div class='swap-grid'>
-<select id='swapOutSel' class='swap-sel'></select>
-<input id='swapInName' class='swap-inp' type='text' placeholder='New player name'>
-<button class='swap-btn' onclick='swapPlayer()'>Swap Player</button>
-</div>
-</div>
-</div>
-<div id='secRaffle' style='display:none;'>
-<div class='raffle-panel'>
-<div id='poolSummary' style='font-size:13px;color:#94a3b8;margin-bottom:10px;'></div>
-<button id='drawBtn' class='draw-btn' onclick='drawWinner()'>DRAW A TICKET</button>
-<div id='winnerBox' class='win-box'>Ready to Draw</div>
-<div class='hist-box'>
-<div class='hist-hdr'>Drawn Winners History</div>
-<div id='drawnList'>No tickets drawn yet.</div>
-</div>
-<div class='util-row'>
-<button class='util-btn' onclick='clearDrawn()'>Clear Draw History</button>
-</div>
-</div>
-</div>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; background: #f4f6f8; color: #1a202c; }
+  .top-bar { background: #1e293b; color: #ffffff; padding: 12px 14px; }
+  .top-bar h1 { margin: 0; font-size: 18px; font-weight: 700; }
+  .top-bar .sub { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
+  .table-wrap { width: 100%; overflow-x: auto; background: #ffffff; border-bottom: 1px solid #cbd5e1; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 480px; }
+  thead th { position: sticky; top: 0; z-index: 20; background: #0f172a; color: #ffffff; padding: 8px 4px; font-size: 12px; text-align: center; border-bottom: 2px solid #334155; border-right: 1px solid #334155; transition: background 0.2s, color 0.2s; }
+  thead th.player-col { position: sticky; left: 0; z-index: 30; text-align: left; padding-left: 10px; min-width: 145px; max-width: 165px; }
+  thead th.tix-col { min-width: 44px; background: #1e293b; }
+  thead th.col-complete { background: #15803d !important; color: #ffffff !important; }
+  thead th.col-over { background: #b91c1c !important; color: #ffffff !important; }
+  .rnd-count { display: block; font-size: 10px; font-weight: 600; margin-top: 2px; opacity: 0.9; }
+  tbody td { padding: 7px 4px; text-align: center; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; background: #ffffff; transition: background 0.2s; }
+  tbody td.player-cell { position: sticky; left: 0; z-index: 10; text-align: left; padding-left: 10px; background: #ffffff; border-right: 2px solid #cbd5e1; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+  tbody tr:nth-child(even) td.player-cell { background: #f8fafc; }
+  tbody td.col-complete { background: #dcfce7 !important; }
+  tbody td.col-over { background: #fee2e2 !important; }
+  .p-name { font-weight: 700; font-size: 14px; color: #0f172a; line-height: 1.2; }
+  .p-court { font-size: 11px; color: #64748b; margin-top: 2px; }
+  .win-btn { width: 34px; height: 34px; border-radius: 7px; border: 2px solid #cbd5e1; background: #ffffff; font-size: 15px; font-weight: 700; color: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .win-btn.won { background: #16a34a; border-color: #15803d; color: #ffffff; }
+  .tix-cell { font-weight: 800; font-size: 15px; color: #0f172a; }
+  .panel { margin: 14px 12px; padding: 14px; background: #ffffff; border-radius: 10px; border: 1px solid #cbd5e1; }
+  .panel h2 { margin: 0 0 10px 0; font-size: 15px; color: #0f172a; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { padding: 10px 14px; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn-blue { background: #2563eb; color: #ffffff; }
+  .btn-green { background: #16a34a; color: #ffffff; }
+  .btn-amber { background: #d97706; color: #ffffff; }
+  .btn-red { background: #dc2626; color: #ffffff; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .swap-grid { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, input[type='text'] { padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; flex: 1; min-width: 140px; }
+  .winner-banner { margin-top: 12px; padding: 14px; background: #fef3c7; border: 2px solid #f59e0b; border-radius: 8px; text-align: center; font-size: 18px; font-weight: 800; color: #78350f; display: none; }
+  .history-list { margin: 10px 0 0 0; padding-left: 18px; font-size: 13px; color: #334155; }
+  .history-list li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <h1 id="eventTitle"></h1>
+    <div class="sub" id="subInfo"></div>
+  </div>
+  <div class="table-wrap">
+    <table id="scoreTable">
+      <thead id="tableHead"></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Raffle Drawing</h2>
+    <div class="btn-row">
+      <button id="drawBtn" class="btn btn-green" onclick="drawWinner()">Draw Raffle Winner</button>
+      <button class="btn btn-blue" onclick="addRound()">+ Add Round</button>
+    </div>
+    <div id="winnerBanner" class="winner-banner"></div>
+    <ol id="historyList" class="history-list"></ol>
+  </div>
+  <div class="panel">
+    <h2>Swap Player</h2>
+    <div class="swap-grid">
+      <select id="swapSelect"></select>
+      <input type="text" id="swapInput" placeholder="New player name">
+      <button class="btn btn-amber" onclick="swapPlayer()">Replace</button>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Reset</h2>
+    <button class="btn btn-red" onclick="resetAll()">Reset All Scores & Raffle</button>
+  </div>
 <script>
-var LT=String.fromCharCode(60);var GT=String.fromCharCode(62);
-window.onerror=function(msg,url,line){var b=document.getElementById('stBar');if(b){b.className='st-bar st-red';document.getElementById('stTxt').innerText='ERR L'+line+': '+msg;}};
-const INIT_PLAYERS=[{name:'Doug Anders',court:'3',wins:[],leftEarly:false},{name:'Eric Milmont',court:'3',wins:[],leftEarly:false},{name:'Denise Stoltz',court:'3',wins:[],leftEarly:false},{name:'Sonja Frias',court:'3',wins:[],leftEarly:false},{name:'Johnathan Martinez',court:'5',wins:[],leftEarly:false},{name:'Bruce Whitton',court:'5',wins:[],leftEarly:false},{name:'Erin Soebbing',court:'5',wins:[],leftEarly:false},{name:'Sheri Bauer',court:'5',wins:[],leftEarly:false},{name:'Tammy Stender',court:'7',wins:[],leftEarly:false},{name:'Scott Corwin',court:'7',wins:[],leftEarly:false},{name:'Maggie DeLaSelva',court:'7',wins:[],leftEarly:false},{name:'Jeff Perry',court:'7',wins:[],leftEarly:false},{name:'Julia Cuccia',court:'9',wins:[],leftEarly:false},{name:'John Narasaki',court:'9',wins:[],leftEarly:false},{name:'Tuk O\'Brien',court:'9',wins:[],leftEarly:false},{name:'Rob Cuccia',court:'9',wins:[],leftEarly:false},{name:'Scott Devine',court:'11',wins:[],leftEarly:false},{name:'Jan Marholin',court:'11',wins:[],leftEarly:false},{name:'Monica Bouweraerts',court:'11',wins:[],leftEarly:false},{name:'Melissa Mascorro',court:'11',wins:[],leftEarly:false},{name:'Roxana Llano',court:'12',wins:[],leftEarly:false},{name:'Mike Thomas',court:'12',wins:[],leftEarly:false},{name:'Mary Edwards',court:'12',wins:[],leftEarly:false},{name:'Gina Esherick',court:'12',wins:[],leftEarly:false},{name:'Donna Leighty',court:'10',wins:[],leftEarly:false},{name:'Cecilia DeBone',court:'10',wins:[],leftEarly:false},{name:'Chris Gonzalez',court:'10',wins:[],leftEarly:false},{name:'Sherline Martinez',court:'10',wins:[],leftEarly:false},{name:'Maria Saucedo',court:'8',wins:[],leftEarly:false},{name:'Mara Jimenez',court:'8',wins:[],leftEarly:false},{name:'Laura Crosby',court:'8',wins:[],leftEarly:false},{name:'Kathryn Yulish',court:'8',wins:[],leftEarly:false}];
-const INIT_COURTS=['3','5','7','9','11','12','10','8'];
-const KEY='agape_rally_v8_2026-12-18'+INIT_PLAYERS.length+''+INIT_COURTS.join('');
-let state={players:[],numRounds:8,drawn:[]};
-let isDrawing=false;
-function setStatus(cls,txt){var b=document.getElementById('stBar');b.className='st-bar '+cls;document.getElementById('stTxt').innerText=txt;}
-function init(){
-  var raw=localStorage.getItem(KEY);
-  if(raw){
-    try{state=JSON.parse(raw);}catch(e){state.players=JSON.parse(JSON.stringify(INIT_PLAYERS));}
-  }else{
-    state.players=JSON.parse(JSON.stringify(INIT_PLAYERS));
+  const EVENT_TITLE = 'AGAPE RALLY TO THE RAFFLE - 12/19';
+  const INIT_PLAYERS = ['PLAYERS', 'Doug Anders', 'Eric Milmont', 'Denise Stoltz', 'Sonja Frias', 'Johnathan Martinez', 'Bruce Whitton', 'Erin Soebbing', 'Sheri Bauer', 'Tammy Stender', 'Scott Corwin', 'Maggie DeLaSelva', 'Jeff Perry', 'Julie Cuccia', 'John Narasaki', 'Tuk O\'Brien', 'Rob Cuccia', 'Scott Devine', 'Jan Marholin', 'Monica Bouweraerts', 'Melissa Mascorro', 'Roxana Llano', 'Mike Thomas', 'Mary Edwards', 'Gina Esherick', 'Donna Leighty', 'Cecilia DeBone', 'Chris Gonzalez', 'Sherline Martinez', 'Maria Saucedo', 'Mara Jimenez', 'Laura Crosby', 'Kathryn Yulish'];
+  const INIT_COURTS = ['COURT', '3', '3', '3', '3', '5', '5', '5', '5', '7', '7', '7', '7', '9', '9', '9', '9', '11', '11', '11', '11', '12', '12', '12', '12', '10', '10', '10', '10', '8', '8', '8', '8'];
+  const currentEventDate = '2026-12-20';
+  const KEY = 'agape_rally_' + currentEventDate + '_' + INIT_PLAYERS.length + '_' + INIT_COURTS.join('');
+  let state = null;
+  function buildInitialState() {
+    let list = INIT_PLAYERS.map((name, idx) => ({ id: idx, name: name, court: INIT_COURTS[idx], wins: [0,0,0,0,0,0,0,0] }));
+    list.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+    return { rounds: 8, players: list, winners: [] };
   }
-  if(!state.numRounds||state.numRounds<1)state.numRounds=8;
-  if(!state.drawn)state.drawn=[];
-  state.players.forEach(function(p){if(!Array.isArray(p.wins))p.wins=[];});
-  renderAll();
-  setStatus('st-grn','READY');
-}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));}
-function getTickets(p){return 2+(Array.isArray(p.wins)?p.wins.length:0);}
-function renderAll(){renderTable();renderRaffle();updateTopStats();}
-function updateTopStats(){
-  var tot=0;var activeCount=0;
-  state.players.forEach(function(p){if(!p.leftEarly){activeCount++;if(state.drawn.indexOf(p.name)===-1)tot+=getTickets(p);}});
-  document.getElementById('stTix').innerText='POOL: '+tot+' TIX';
-  document.getElementById('rndSummaryLbl').innerText='Rounds: '+state.numRounds+' (Target: '+Math.floor(activeCount/2)+' wins/rd)';
-}
-function setTab(t){
-  document.getElementById('secScore').style.display=(t==='score')?'block':'none';
-  document.getElementById('secRaffle').style.display=(t==='raffle')?'block':'none';
-  document.getElementById('tabScore').className='mode-btn'+(t==='score'?' act':'');
-  document.getElementById('tabRaffle').className='mode-btn'+(t==='raffle'?' act':'');
-  if(t==='raffle')renderRaffle();
-}
-function addRound(){state.numRounds++;save();renderTable();}
-function removeRound(){
-  if(state.numRounds<=1)return;
-  var removed=state.numRounds;
-  var hasWins=state.players.some(function(p){return p.wins.indexOf(removed)!==-1;});
-  if(hasWins&&!confirm('Remove Round '+removed+' and clear its marked wins?'))return;
-  state.players.forEach(function(p){p.wins=p.wins.filter(function(r){return r<removed;});});
-  state.numRounds--;
-  save();renderTable();
-}
-function renderTable(){
-  var activeCount=0;
-  state.players.forEach(function(p){if(!p.leftEarly)activeCount++;});
-  var expected=Math.floor(activeCount/2);
-  var thead=document.getElementById('tblHead');
-  var h=LT+'tr'+GT+LT+'th class="col-name"'+GT+'Player'+LT+'/th'+GT;
-  for(var r=1;r<=state.numRounds;r++){
-    var wCnt=0;
-    state.players.forEach(function(p){if(p.wins.indexOf(r)!==-1)wCnt++;});
-    var cntCls='th-cnt';
-    if(wCnt===expected&&wCnt>0)cntCls+=' ok';
-    else if(wCnt>expected)cntCls+=' over';
-    h+=LT+'th class="col-rnd"'+GT+'R'+r+LT+'span class="'+cntCls+'"'+GT+wCnt+'/'+expected+LT+'/span'+GT+LT+'/th'+GT;
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        state = JSON.parse(raw);
+        state.players.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+        return;
+      }
+    } catch (e) {}
+    state = buildInitialState();
   }
-  h+=LT+'th class="col-tix"'+GT+'Tix'+LT+'/th'+GT+LT+'th class="col-st"'+GT+'Status'+LT+'/th'+GT+LT+'/tr'+GT;
-  thead.innerHTML=h;
-  var tbody=document.getElementById('tblBody');
-  var sorted=state.players.map(function(p,idx){return{p:p,idx:idx};}).sort(function(a,b){return a.p.name.localeCompare(b.p.name);});
-  var rowsHtml='';
-  var selHtml=LT+'option value=""'+GT+'Select player to replace...'+LT+'/option'+GT;
-  sorted.forEach(function(item){
-    var p=item.p;var idx=item.idx;var tix=getTickets(p);
-    selHtml+=LT+'option value="'+idx+'"'+GT+p.name+' (Ct '+p.court+')'+LT+'/option'+GT;
-    rowsHtml+=LT+'tr class="'+(p.leftEarly?'out':'')+'"'+GT;
-    rowsHtml+=LT+'td class="col-name"'+GT+LT+'div class="p-name"'+GT+p.name+LT+'/div'+GT+LT+'div class="p-ct"'+GT+'Start Ct '+p.court+LT+'/div'+GT+LT+'/td'+GT;
-    for(var r=1;r<=state.numRounds;r++){
-      var isW=(p.wins.indexOf(r)!==-1);
-      rowsHtml+=LT+'td'+GT+LT+'button class="r-chk'+(isW?' win':'')+'" onclick="toggleWin('+idx+','+r+')"'+GT+(isW?'W':'-')+LT+'/button'+GT+LT+'/td'+GT;
+  function saveState() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function getRoundStatus(rIdx) {
+    const total = state.players.length;
+    const target = Math.floor(total / 2);
+    let count = 0;
+    state.players.forEach(p => { if (p.wins[rIdx]) count++; });
+    let cls = '';
+    if (count === target && target > 0) cls = 'col-complete';
+    else if (count > target) cls = 'col-over';
+    return { count: count, total: total, cls: cls };
+  }
+  function render() {
+    document.getElementById('eventTitle').textContent = EVENT_TITLE;
+    const half = Math.floor(state.players.length / 2);
+    document.getElementById('subInfo').textContent = state.players.length + ' Players (Alphabetical) | ' + half + ' Wins = Complete Round (Green)';
+    const thead = document.getElementById('tableHead');
+    let hHtml = '<th class="player-col">Player';
+    for (let r = 0; r < state.rounds; r++) {
+      const st = getRoundStatus(r);
+      hHtml += '<th class="' + st.cls + '">R' + (r + 1) + '<span class="rnd-count">' + st.count + '/' + st.total + '';
     }
-    rowsHtml+=LT+'td'+GT+LT+'span class="tix-pill"'+GT+tix+LT+'/span'+GT+LT+'/td'+GT;
-    rowsHtml+=LT+'td'+GT+LT+'button class="out-btn'+(p.leftEarly?' act':'')+'" onclick="toggleOut('+idx+')"'+GT+(p.leftEarly?'OUT':'IN')+LT+'/button'+GT+LT+'/td'+GT;
-    rowsHtml+=LT+'/tr'+GT;
-  });
-  tbody.innerHTML=rowsHtml;
-  var sel=document.getElementById('swapOutSel');
-  if(sel)sel.innerHTML=selHtml;
-  updateTopStats();
-}
-function toggleWin(idx,rnd){
-  var arr=state.players[idx].wins;
-  var pos=arr.indexOf(rnd);
-  if(pos===-1)arr.push(rnd);else arr.splice(pos,1);
-  arr.sort(function(a,b){return a-b;});
-  save();renderTable();
-}
-function toggleOut(idx){
-  state.players[idx].leftEarly=!state.players[idx].leftEarly;
-  save();renderTable();
-}
-function swapPlayer(){
-  var sel=document.getElementById('swapOutSel');
-  var inp=document.getElementById('swapInName');
-  var idx=sel.value;
-  var newName=inp.value.trim();
-  if(idx===''){alert('Pick a player from the dropdown first.');return;}
-  if(!newName){alert('Enter the new player name.');return;}
-  var oldName=state.players[idx].name;
-  if(!confirm('Replace '+oldName+' with '+newName+'?'))return;
-  state.players[idx].name=newName;
-  state.players[idx].leftEarly=false;
-  var dPos=state.drawn.indexOf(oldName);
-  if(dPos!==-1)state.drawn[dPos]=newName;
-  inp.value='';
-  save();renderAll();
-}
-function renderRaffle(){
-  var eligPlayers=0;var eligTix=0;
-  state.players.forEach(function(p){if(!p.leftEarly&&state.drawn.indexOf(p.name)===-1){eligPlayers++;eligTix+=getTickets(p);}});
-  document.getElementById('poolSummary').innerText='Eligible Players: '+eligPlayers+' | Tickets in Drum: '+eligTix;
-  var dList=document.getElementById('drawnList');
-  if(state.drawn.length===0){dList.innerHTML='No tickets drawn yet.';}
-  else{dList.innerHTML=state.drawn.map(function(n,i){return LT+'div class="hist-row"'+GT+'#'+(i+1)+': '+n+LT+'/div'+GT;}).join('');}
-  updateTopStats();
-}
-function drawWinner(){
-  if(isDrawing)return;
-  var drum=[];
-  state.players.forEach(function(p){
-    if(!p.leftEarly&&state.drawn.indexOf(p.name)===-1){
-      var t=getTickets(p);
-      for(var i=0;i<t;i++)drum.push(p.name);
-    }
-  });
-  if(drum.length===0){document.getElementById('winnerBox').innerText='No Eligible Tickets Left';return;}
-  isDrawing=true;
-  var btn=document.getElementById('drawBtn');
-  btn.disabled=true;btn.innerText='DRAWING...';
-  var winName=drum[Math.floor(Math.random()*drum.length)];
-  state.drawn.push(winName);
-  save();
-  document.getElementById('winnerBox').innerText='#'+state.drawn.length+': '+winName;
-  renderRaffle();
-  setTimeout(function(){isDrawing=false;btn.disabled=false;btn.innerText='DRAW A TICKET';},1500);
-}
-function clearDrawn(){
-  if(!confirm('Clear drawn winners history?'))return;
-  state.drawn=[];save();
-  document.getElementById('winnerBox').innerText='Ready to Draw';
-  renderRaffle();
-}
-function resetEvent(){
-  if(!confirm('Reset all round wins and raffle history?'))return;
-  localStorage.removeItem(KEY);
-  document.getElementById('winnerBox').innerText='Ready to Draw';
-  init();
-}
-function copyResults(){
-  var sorted=state.players.slice().sort(function(a,b){return a.name.localeCompare(b.name);});
-  var out='Player\tStartCt\tWins\tTickets\tStatus\n';
-  sorted.forEach(function(p){out+=p.name+'\t'+p.court+'\t'+p.wins.length+'\t'+getTickets(p)+'\t'+(p.leftEarly?'OUT':'IN')+'\n';});
-  navigator.clipboard.writeText(out);
-  alert('Results copied to clipboard!');
-}
-init();
-</script></body></html>
+    hHtml += '<th class="tix-col">Tix';
+    thead.innerHTML = hHtml;
+    const tbody = document.getElementById('tableBody');
+    let bHtml = '';
+    state.players.forEach((p, pIdx) => {
+      let tix = 1;
+      p.wins.forEach(w => { if (w) tix++; });
+      bHtml += '<td class="player-cell"><div class="p-name">' + escapeHtml(p.name) + '<div class="p-court">Start Ct ' + escapeHtml(p.court) + '';
+      for (let r = 0; r < state.rounds; r++) {
+        const st = getRoundStatus(r);
+        const won = p.wins[r] ? 'won' : '';
+        bHtml += '<td class="' + st.cls + '"><button class="win-btn ' + won + '" onclick="toggleWin(' + pIdx + ',' + r + ')">?';
+      }
+      bHtml += '<td class="tix-cell">' + tix + '';
+    });
+    tbody.innerHTML = bHtml;
+    const sel = document.getElementById('swapSelect');
+    const prevVal = sel.value;
+    sel.innerHTML = state.players.map((p, idx) => '<option value="' + idx + '">' + escapeHtml(p.name) + ' (Ct ' + escapeHtml(p.court) + ')').join('');
+    if (prevVal !== '' && Number(prevVal) < state.players.length) sel.value = prevVal;
+    const hist = document.getElementById('historyList');
+    hist.innerHTML = state.winners.map(w => '' + escapeHtml(w) + '').join('');
+  }
+  function toggleWin(pIdx, rIdx) {
+    state.players[pIdx].wins[rIdx] = state.players[pIdx].wins[rIdx] ? 0 : 1;
+    saveState();
+    render();
+  }
+  function addRound() {
+    state.rounds++;
+    state.players.forEach(p => { while (p.wins.length < state.rounds) p.wins.push(0); });
+    saveState();
+    render();
+  }
+  function swapPlayer() {
+    const idx = Number(document.getElementById('swapSelect').value);
+    const newName = document.getElementById('swapInput').value.trim();
+    if (!newName) return;
+    state.players[idx].name = newName;
+    state.players.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+    document.getElementById('swapInput').value = '';
+    saveState();
+    render();
+  }
+  function drawWinner() {
+    const btn = document.getElementById('drawBtn');
+    btn.disabled = true;
+    setTimeout(() => { btn.disabled = false; }, 1500);
+    const pool = [];
+    state.players.forEach(p => {
+      let tix = 1;
+      p.wins.forEach(w => { if (w) tix++; });
+      for (let i = 0; i < tix; i++) pool.push(p.name);
+    });
+    if (pool.length === 0) return;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const banner = document.getElementById('winnerBanner');
+    banner.textContent = 'Winner: ' + pick;
+    banner.style.display = 'block';
+    state.winners.unshift(pick + ' (' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) + ')');
+    saveState();
+    render();
+  }
+  function resetAll() {
+    if (!confirm('Clear all scores and raffle history?')) return;
+    localStorage.removeItem(KEY);
+    document.getElementById('winnerBanner').style.display = 'none';
+    state = buildInitialState();
+    saveState();
+    render();
+  }
+  function escapeHtml(str) {
+    return String(str).replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'
+  }
+  loadState();
+  render();
+
+
+
