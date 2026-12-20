@@ -10,6 +10,7 @@
   .top-bar { background: #1e293b; color: #ffffff; padding: 10px 14px; }
   .top-bar h1 { margin: 0; font-size: 17px; font-weight: 700; }
   .top-bar .sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+  #errBox { display: none; background: #fee2e2; color: #991b1b; padding: 10px; font-size: 13px; font-weight: 700; }
   .table-wrap { width: 100%; max-height: 76vh; overflow: auto; background: #ffffff; border-bottom: 2px solid #94a3b8; position: relative; }
   table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 480px; }
   thead th { position: sticky; top: 0; z-index: 20; background: #0f172a; color: #ffffff; padding: 8px 4px; font-size: 12px; text-align: center; border-bottom: 2px solid #334155; border-right: 1px solid #334155; }
@@ -50,6 +51,7 @@
     <h1 id="eventTitle">AGAPE RALLY TO THE RAFFLE - 12/19</h1>
     <div class="sub" id="subInfo"></div>
   </div>
+  <div id="errBox"></div>
   <div class="table-wrap">
     <table id="scoreTable">
       <thead id="tableHead"></thead>
@@ -78,6 +80,11 @@
     <button class="btn btn-red" onclick="resetAll()">Reset All Scores & Raffle</button>
   </div>
 <script>
+  window.onerror = function(msg, url, line) {
+    var eb = document.getElementById('errBox');
+    eb.style.display = 'block';
+    eb.textContent = 'Error: ' + msg + ' (Line ' + line + ')';
+  };
   var EVENT_TITLE = 'AGAPE RALLY TO THE RAFFLE - 12/19';
   var INIT_PLAYERS = ['PLAYERS', 'Doug Anders', 'Eric Milmont', 'Denise Stoltz', 'Sonja Frias', 'Johnathan Martinez', 'Bruce Whitton', 'Erin Soebbing', 'Sheri Bauer', 'Tammy Stender', 'Scott Corwin', 'Maggie DeLaSelva', 'Jeff Perry', 'Julie Cuccia', 'John Narasaki', 'Tuk O\'Brien', 'Rob Cuccia', 'Scott Devine', 'Jan Marholin', 'Monica Bouweraerts', 'Melissa Mascorro', 'Roxana Llano', 'Mike Thomas', 'Mary Edwards', 'Gina Esherick', 'Donna Leighty', 'Cecilia DeBone', 'Chris Gonzalez', 'Sherline Martinez', 'Maria Saucedo', 'Mara Jimenez', 'Laura Crosby', 'Kathryn Yulish'];
   var INIT_COURTS = ['COURT', '3', '3', '3', '3', '5', '5', '5', '5', '7', '7', '7', '7', '9', '9', '9', '9', '11', '11', '11', '11', '12', '12', '12', '12', '10', '10', '10', '10', '8', '8', '8', '8'];
@@ -115,43 +122,88 @@
     else if (count > target) cls = 'col-over';
     return { count: count, total: total, cls: cls };
   }
-  function escapeHtml(str) {
-    return String(str).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '
-  }
   function render() {
     document.getElementById('eventTitle').textContent = EVENT_TITLE;
     var half = Math.floor(state.players.length / 2);
     document.getElementById('subInfo').textContent = state.players.length + ' Players (Alphabetical) | ' + half + ' Wins = Complete Round (Green)';
     var thead = document.getElementById('tableHead');
-    var hHtml = '<tr><th class="player-col">Player</th>';
+    thead.textContent = '';
+    var hRow = document.createElement('tr');
+    var thP = document.createElement('th');
+    thP.className = 'player-col';
+    thP.textContent = 'Player';
+    hRow.appendChild(thP);
     for (var r = 0; r < state.rounds; r++) {
       var st = getRoundStatus(r);
-      hHtml += '<th class="' + st.cls + '">R' + (r + 1) + '<span class="rnd-count">' + st.count + '/' + st.total + '</span></th>';
+      var th = document.createElement('th');
+      if (st.cls) th.className = st.cls;
+      th.textContent = 'R' + (r + 1);
+      var sp = document.createElement('span');
+      sp.className = 'rnd-count';
+      sp.textContent = st.count + '/' + st.total;
+      th.appendChild(sp);
+      hRow.appendChild(th);
     }
-    hHtml += '<th class="tix-col">Tix</th></tr>';
-    thead.innerHTML = hHtml;
+    var thT = document.createElement('th');
+    thT.className = 'tix-col';
+    thT.textContent = 'Tix';
+    hRow.appendChild(thT);
+    thead.appendChild(hRow);
     var tbody = document.getElementById('tableBody');
-    var bHtml = '';
+    tbody.textContent = '';
     state.players.forEach(function(p, pIdx) {
+      var tr = document.createElement('tr');
+      var tdP = document.createElement('td');
+      tdP.className = 'player-cell';
+      var divN = document.createElement('div');
+      divN.className = 'p-name';
+      divN.textContent = p.name;
+      var divC = document.createElement('div');
+      divC.className = 'p-court';
+      divC.textContent = 'Start Ct ' + p.court;
+      tdP.appendChild(divN);
+      tdP.appendChild(divC);
+      tr.appendChild(tdP);
       var tix = 1;
-      p.wins.forEach(function(w) { if (w) tix++; });
-      bHtml += '<tr><td class="player-cell"><div class="p-name">' + escapeHtml(p.name) + '</div><div class="p-court">Start Ct ' + escapeHtml(p.court) + '</div></td>';
       for (var r = 0; r < state.rounds; r++) {
         var st = getRoundStatus(r);
-        var won = p.wins[r] ? 'won' : '';
-        bHtml += '<td class="' + st.cls + '"><button class="win-btn ' + won + '" onclick="toggleWin(' + pIdx + ',' + r + ')">W</button></td>';
+        var td = document.createElement('td');
+        if (st.cls) td.className = st.cls;
+        var btn = document.createElement('button');
+        btn.className = p.wins[r] ? 'win-btn won' : 'win-btn';
+        btn.textContent = 'W';
+        btn.setAttribute('data-p', pIdx);
+        btn.setAttribute('data-r', r);
+        btn.onclick = function() {
+          toggleWin(Number(this.getAttribute('data-p')), Number(this.getAttribute('data-r')));
+        };
+        td.appendChild(btn);
+        tr.appendChild(td);
+        if (p.wins[r]) tix++;
       }
-      bHtml += '<td class="tix-cell">' + tix + '</td></tr>';
+      var tdT = document.createElement('td');
+      tdT.className = 'tix-cell';
+      tdT.textContent = tix;
+      tr.appendChild(tdT);
+      tbody.appendChild(tr);
     });
-    tbody.innerHTML = bHtml;
     var sel = document.getElementById('swapSelect');
     var prevVal = sel.value;
-    sel.innerHTML = state.players.map(function(p, idx) {
-      return '<option value="' + idx + '">' + escapeHtml(p.name) + ' (Ct ' + escapeHtml(p.court) + ')' + '</option>';
-    }).join('');
+    sel.textContent = '';
+    state.players.forEach(function(p, idx) {
+      var opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = p.name + ' (Ct ' + p.court + ')';
+      sel.appendChild(opt);
+    });
     if (prevVal !== '' && Number(prevVal) < state.players.length) sel.value = prevVal;
     var hist = document.getElementById('historyList');
-    hist.innerHTML = state.winners.map(function(w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('');
+    hist.textContent = '';
+    state.winners.forEach(function(w) {
+      var li = document.createElement('li');
+      li.textContent = w;
+      hist.appendChild(li);
+    });
   }
   function toggleWin(pIdx, rIdx) {
     state.players[pIdx].wins[rIdx] = state.players[pIdx].wins[rIdx] ? 0 : 1;
