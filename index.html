@@ -86,17 +86,17 @@
     eb.textContent = 'Error: ' + msg + ' (Line ' + line + ')';
   };
   var EVENT_TITLE = 'AGAPE RALLY TO THE RAFFLE - 12/19';
-  var INIT_PLAYERS = ['PLAYERS', 'Doug Anders', 'Eric Milmont', 'Denise Stoltz', 'Sonja Frias', 'Johnathan Martinez', 'Bruce Whitton', 'Erin Soebbing', 'Sheri Bauer', 'Tammy Stender', 'Scott Corwin', 'Maggie DeLaSelva', 'Jeff Perry', 'Julie Cuccia', 'John Narasaki', 'Tuk O\'Brien', 'Rob Cuccia', 'Scott Devine', 'Jan Marholin', 'Monica Bouweraerts', 'Melissa Mascorro', 'Roxana Llano', 'Mike Thomas', 'Mary Edwards', 'Gina Esherick', 'Donna Leighty', 'Cecilia DeBone', 'Chris Gonzalez', 'Sherline Martinez', 'Maria Saucedo', 'Mara Jimenez', 'Laura Crosby', 'Kathryn Yulish'];
-  var INIT_COURTS = ['COURT', '3', '3', '3', '3', '5', '5', '5', '5', '7', '7', '7', '7', '9', '9', '9', '9', '11', '11', '11', '11', '12', '12', '12', '12', '10', '10', '10', '10', '8', '8', '8', '8'];
-  var currentEventDate = '2026-12-20';
+  var INIT_PLAYERS = new Array('Doug Anders', 'Eric Milmont', 'Denise Stoltz', 'Sonja Frias', 'Johnathan Martinez', 'Bruce Whitton', 'Erin Soebbing', 'Sheri Bauer', 'Tammy Stender', 'Scott Corwin', 'Maggie DeLaSelva', 'Jeff Perry', 'Julie Cuccia', 'John Narasaki', 'Tuk O\'Brien', 'Rob Cuccia', 'Scott Devine', 'Jan Marholin', 'Monica Bouweraerts', 'Melissa Mascorro', 'Roxana Llano', 'Mike Thomas', 'Mary Edwards', 'Gina Esherick', 'Donna Leighty', 'Cecilia DeBone', 'Chris Gonzalez', 'Sherline Martinez', 'Maria Saucedo', 'Mara Jimenez', 'Laura Crosby', 'Kathryn Yulish');
+  var INIT_COURTS = new Array('3', '3', '3', '3', '5', '5', '5', '5', '7', '7', '7', '7', '9', '9', '9', '9', '11', '11', '11', '11', '12', '12', '12', '12', '10', '10', '10', '10', '8', '8', '8', '8');
+  var currentEventDate = '2026-12-21';
   var KEY = 'agape_rally_' + currentEventDate + '_' + INIT_PLAYERS.length + '_' + INIT_COURTS.join('');
   var state = null;
   function buildInitialState() {
     var list = INIT_PLAYERS.map(function(name, idx) {
-      return { id: idx, name: name, court: INIT_COURTS[idx], wins: [0,0,0,0,0,0,0,0] };
+      return { id: idx, name: name, court: INIT_COURTS.at(idx), wins: new Array(0,0,0,0,0,0,0,0) };
     });
     list.sort(function(a, b) { return a.name.localeCompare(b.name); });
-    return { rounds: 8, players: list, winners: [] };
+    return { rounds: 8, players: list, winners: new Array() };
   }
   function loadState() {
     try {
@@ -116,7 +116,7 @@
     var total = state.players.length;
     var target = Math.floor(total / 2);
     var count = 0;
-    state.players.forEach(function(p) { if (p.wins[rIdx]) count++; });
+    state.players.forEach(function(p) { if (p.wins.at(rIdx)) count++; });
     var cls = '';
     if (count === target && target > 0) cls = 'col-complete';
     else if (count > target) cls = 'col-over';
@@ -170,7 +170,7 @@
         var td = document.createElement('td');
         if (st.cls) td.className = st.cls;
         var btn = document.createElement('button');
-        btn.className = p.wins[r] ? 'win-btn won' : 'win-btn';
+        btn.className = p.wins.at(r) ? 'win-btn won' : 'win-btn';
         btn.textContent = 'W';
         btn.setAttribute('data-p', pIdx);
         btn.setAttribute('data-r', r);
@@ -179,7 +179,7 @@
         };
         td.appendChild(btn);
         tr.appendChild(td);
-        if (p.wins[r]) tix++;
+        if (p.wins.at(r)) tix++;
       }
       var tdT = document.createElement('td');
       tdT.className = 'tix-cell';
@@ -206,7 +206,8 @@
     });
   }
   function toggleWin(pIdx, rIdx) {
-    state.players[pIdx].wins[rIdx] = state.players[pIdx].wins[rIdx] ? 0 : 1;
+    var p = state.players.at(pIdx);
+    p.wins.splice(rIdx, 1, p.wins.at(rIdx) ? 0 : 1);
     saveState();
     render();
   }
@@ -220,7 +221,7 @@
     var idx = Number(document.getElementById('swapSelect').value);
     var newName = document.getElementById('swapInput').value.trim();
     if (!newName) return;
-    state.players[idx].name = newName;
+    state.players.at(idx).name = newName;
     state.players.sort(function(a, b) { return a.name.localeCompare(b.name); });
     document.getElementById('swapInput').value = '';
     saveState();
@@ -230,18 +231,18 @@
     var btn = document.getElementById('drawBtn');
     btn.disabled = true;
     setTimeout(function() { btn.disabled = false; }, 1500);
-    var pool = [];
+    var pool = new Array();
     state.players.forEach(function(p) {
       var tix = 1;
       p.wins.forEach(function(w) { if (w) tix++; });
       for (var i = 0; i < tix; i++) pool.push(p.name);
     });
     if (pool.length === 0) return;
-    var pick = pool[Math.floor(Math.random() * pool.length)];
+    var pick = pool.at(Math.floor(Math.random() * pool.length));
     var banner = document.getElementById('winnerBanner');
     banner.textContent = 'Winner: ' + pick;
     banner.style.display = 'block';
-    var nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    var nowStr = new Date().toLocaleTimeString(new Array(), { hour: '2-digit', minute: '2-digit' });
     state.winners.unshift(pick + ' (' + nowStr + ')');
     saveState();
     render();
