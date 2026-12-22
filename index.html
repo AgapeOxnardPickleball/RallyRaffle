@@ -125,7 +125,7 @@
   function render() {
     document.getElementById('eventTitle').textContent = EVENT_TITLE;
     var half = Math.floor(state.players.length / 2);
-    document.getElementById('subInfo').textContent = state.players.length + ' Players (Alphabetical) | ' + half + ' Wins = Complete Round (Green)';
+    document.getElementById('subInfo').textContent = state.players.length + ' Players (2 Base Tix + 1/Win) | ' + half + ' Wins = Complete Round (Green)';
     var thead = document.getElementById('tableHead');
     thead.textContent = '';
     var hRow = document.createElement('tr');
@@ -164,7 +164,7 @@
       tdP.appendChild(divN);
       tdP.appendChild(divC);
       tr.appendChild(tdP);
-      var tix = 1;
+      var tix = 2;
       for (var r = 0; r < state.rounds; r++) {
         var st = getRoundStatus(r);
         var td = document.createElement('td');
@@ -233,7 +233,7 @@
     setTimeout(function() { btn.disabled = false; }, 1500);
     var pool = new Array();
     state.players.forEach(function(p) {
-      var tix = 1;
+      var tix = 2;
       p.wins.forEach(function(w) { if (w) tix++; });
       for (var i = 0; i < tix; i++) pool.push(p.name);
     });
